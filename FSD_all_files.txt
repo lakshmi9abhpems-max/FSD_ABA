@@ -1,0 +1,1125 @@
+database.sql:
+CREATE DATABASE IF NOT EXISTS privyshield;
+
+USE privyshield;
+
+-- If your existing table is the OLD version (without the five score columns)
+-- and you do not need the old rows, uncomment the next line once:
+-- DROP TABLE IF EXISTS assessments;
+
+--database--
+database.sql:
+CREATE TABLE IF NOT EXISTS assessments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    score INT NOT NULL,
+    risk_level VARCHAR(30) NOT NULL,
+    password_score INT NOT NULL DEFAULT 0,
+    account_score INT NOT NULL DEFAULT 0,
+    network_score INT NOT NULL DEFAULT 0,
+    privacy_score INT NOT NULL DEFAULT 0,
+    software_score INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+--public--
+style.css:
+body {
+  padding: 50px;
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+a {
+  color: #00B7FF;
+}
+
+
+index.html:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrivyShield AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: white;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #11182b;
+            padding: 25px 16px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #b49aff;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            font-size: 12px;
+            color: #929bb5;
+            margin-bottom: 30px;
+        }
+
+        .nav-button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 9px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #b8c0d5;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+            .nav-button:hover,
+            .nav-button.active {
+                background: #302451;
+                color: #d5c6ff;
+            }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+            .topbar h1 {
+                font-size: 27px;
+            }
+
+        .status {
+            color: #86efac;
+            background: #123226;
+            padding: 9px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .page {
+            display: none;
+        }
+
+            .page.active {
+                display: block;
+            }
+
+        .welcome {
+            background: linear-gradient(120deg, #39265f, #172b50);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 22px;
+        }
+
+            .welcome h2 {
+                margin-bottom: 12px;
+                font-size: 25px;
+            }
+
+            .welcome p {
+                color: #d6cdec;
+                line-height: 1.7;
+            }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .card {
+            background: #151e33;
+            border: 1px solid #2b3651;
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+            .card h3 {
+                color: #c4b5fd;
+                margin-bottom: 14px;
+                font-size: 16px;
+            }
+
+        .number {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .muted {
+            color: #9ba6bf;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .primary-button {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 19px;
+            margin-top: 12px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+            .primary-button:hover {
+                background: #7541df;
+            }
+
+        .question {
+            padding: 15px;
+            margin-top: 12px;
+            background: #1b2940;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+            .question input {
+                margin-right: 10px;
+                accent-color: #a78bfa;
+            }
+
+        .result {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background: #202d45;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+            .result.show {
+                display: block;
+            }
+
+            .result h3 {
+                color: #c4b5fd;
+            }
+
+        .field {
+            margin-top: 18px;
+        }
+
+            .field label {
+                display: block;
+                margin-bottom: 10px;
+                font-size: 14px;
+            }
+
+            .field input {
+                width: 100%;
+                padding: 13px;
+                border: 1px solid #46516e;
+                border-radius: 8px;
+                background: #0d1528;
+                color: white;
+            }
+
+        .tip {
+            background: #1b2940;
+            padding: 15px;
+            border-left: 3px solid #a78bfa;
+            border-radius: 7px;
+            margin-top: 13px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .history-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #35415a;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #86efac;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #78839e;
+            font-size: 12px;
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .nav-button {
+                display: inline-block;
+                width: auto;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="logo">◈ PrivyShield AI</div>
+            <div class="tagline">Your Personal Privacy Assistant</div>
+
+            <nav>
+                <button class="nav-button active" data-page="dashboard">⌂ Dashboard</button>
+                <button class="nav-button" data-page="assessment">◈ Privacy Assessment</button>
+                <button class="nav-button" data-page="password">▣ Password Checker</button>
+                <button class="nav-button" data-page="history">◷ History</button>
+                <button class="nav-button" data-page="tips">✦ Privacy Tips</button>
+            </nav>
+        </aside>
+
+        <main class="main">
+
+            <div class="topbar">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="status">● Privacy Assistant Active</div>
+            </div>
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome">
+                    <h2>Welcome to PrivyShield AI</h2>
+                    <p>
+                        Take control of your digital privacy.
+                        Discover potential risks, check password strength
+                        and improve your online safety.
+                    </p>
+                </div>
+
+                <div class="grid">
+
+                    <div class="card">
+                        <h3>Total Assessments</h3>
+                        <div class="number" id="totalAssessments">0</div>
+                        <p class="muted">Assessments completed</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Average Privacy Score</h3>
+                        <div class="number" id="averageScore">0%</div>
+                        <p class="muted">Average assessment score</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Low Risk Assessments</h3>
+                        <div class="number" id="safeAssessments">0</div>
+                        <p class="muted">Assessments with low risk</p>
+                    </div>
+
+                </div>
+
+                <div class="card">
+                    <h3>Your Digital Safety Starts Here</h3>
+                    <p class="muted">
+                        Complete a privacy assessment to understand
+                        your digital safety habits and receive suggestions.
+                    </p>
+                    <button class="primary-button" data-go="assessment">
+                        Start Assessment
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- ASSESSMENT -->
+            <section class="page" id="assessment">
+
+                <h2 class="section-title">Digital Privacy Assessment</h2>
+
+                <div class="card">
+
+                    <p class="muted">
+                        Answer these five questions. Each positive answer
+                        contributes 20 points to your privacy score.
+                    </p>
+
+                    <form id="assessmentForm">
+
+                        <div class="question">
+                            <label>
+                                <input type="checkbox" name="twoFactor">
+                                Do you enable two-factor authentication?
+                            </label>
+                        </div>
+
+                        <div class="question">
+                            <label>
+                                <input type="checkbox" name="strongPasswords">
+                                Do you use strong and unique passwords?
+                            </label>
+                        </div>
+
+                        <div class="question">
+                            <label>
+                                <input type="checkbox" name="safeWifi">
+                                Do you avoid sensitive activities on unsecured public Wi-Fi?
+                            </label>
+                        </div>
+
+                        <div class="question">
+                            <label>
+                                <input type="checkbox" name="privacySettings">
+                                Do you regularly review your privacy settings?
+                            </label>
+                        </div>
+
+                        <div class="question">
+                            <label>
+                                <input type="checkbox" name="updates">
+                                Do you keep your devices and applications updated?
+                            </label>
+                        </div>
+
+                        <button class="primary-button" type="submit">
+                            Analyse My Privacy
+                        </button>
+
+                    </form>
+
+                    <div class="result" id="assessmentResult">
+                        <h3 id="resultTitle">Your Privacy Analysis</h3>
+                        <p id="resultScore"></p>
+                        <p id="resultLevel"></p>
+                        <div id="recommendations"></div>
+                    </div>
+
+                    <div class="message" id="assessmentMessage"></div>
+
+                </div>
+            </section>
+
+            <!-- PASSWORD CHECKER -->
+            <section class="page" id="password">
+
+                <h2 class="section-title">Password Strength Checker</h2>
+
+                <div class="card">
+
+                    <h3>Check Your Password Strength</h3>
+
+                    <p class="muted">
+                        Enter a sample password to check its strength.
+                        This check happens in your browser.
+                        Your password is not sent to or stored on the server.
+                        Do not enter your real password.
+                    </p>
+
+                    <div class="field">
+                        <label for="passwordInput">Sample Password</label>
+                        <input type="password" id="passwordInput"
+                               placeholder="Enter a sample password"
+                               autocomplete="off">
+                    </div>
+
+                    <button class="primary-button" id="checkPassword">
+                        Check Strength
+                    </button>
+
+                    <div class="result" id="passwordResult">
+                        <h3 id="passwordStrength"></h3>
+                        <p id="passwordAdvice"></p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- HISTORY -->
+            <section class="page" id="history">
+
+                <h2 class="section-title">Assessment History</h2>
+
+                <div class="card">
+                    <h3>Previous Assessments</h3>
+
+                    <div id="historyList" class="muted">
+                        Loading history...
+                    </div>
+
+                    <button class="primary-button" id="refreshHistory">
+                        Refresh History
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- TIPS -->
+            <section class="page" id="tips">
+
+                <h2 class="section-title">Privacy Protection Tips</h2>
+
+                <div class="card">
+
+                    <h3>Stay Safe Online</h3>
+
+                    <div class="tip">
+                        <strong>1. Use Strong Passwords</strong><br>
+                        Use long and unique passwords for different accounts.
+                    </div>
+
+                    <div class="tip">
+                        <strong>2. Enable Two-Factor Authentication</strong><br>
+                        Add another verification step to protect your accounts.
+                    </div>
+
+                    <div class="tip">
+                        <strong>3. Avoid Suspicious Links</strong><br>
+                        Never open unknown links or download untrusted files.
+                    </div>
+
+                    <div class="tip">
+                        <strong>4. Review Privacy Settings</strong><br>
+                        Check what personal information your applications share.
+                    </div>
+
+                    <div class="tip">
+                        <strong>5. Update Your Devices</strong><br>
+                        Install software updates to receive security fixes.
+                    </div>
+
+                    <div class="tip">
+                        <strong>6. Be Careful with Public Wi-Fi</strong><br>
+                        Avoid sensitive transactions on unsecured networks.
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="footer">
+                PrivyShield AI | Digital Privacy Awareness System
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+// @ts-nocheck
+
+// PAGE NAVIGATION
+
+const navigationButtons = document.querySelectorAll(".nav-button");
+const pages = document.querySelectorAll(".page");
+const pageTitle = document.getElementById("pageTitle");
+
+function showPage(pageName) {
+
+            pages.forEach(function(page) {
+                page.classList.remove("active");
+            });
+
+            navigationButtons.forEach(function(button) {
+                button.classList.remove("active");
+            });
+
+            const selectedPage = document.getElementById(pageName);
+
+            if (selectedPage) {
+                selectedPage.classList.add("active");
+            }
+
+            navigationButtons.forEach(function(button) {
+                if (button.dataset.page === pageName) {
+                    button.classList.add("active");
+                }
+            });
+
+            const titles = {
+                dashboard: "Dashboard",
+                assessment: "Privacy Assessment",
+                password: "Password Checker",
+                history: "Assessment History",
+                tips: "Privacy Tips"
+            };
+
+            pageTitle.textContent = titles[pageName] || "PrivyShield AI";
+
+            if (pageName === "dashboard") {
+                loadDashboard();
+            }
+
+            if (pageName === "history") {
+                loadHistory();
+            }
+}
+
+navigationButtons.forEach(function(button) {
+            button.addEventListener("click", function() {
+                showPage(button.dataset.page);
+            });
+});
+
+document.querySelectorAll("[data-go]").forEach(function(button) {
+            button.addEventListener("click", function() {
+                showPage(button.dataset.go);
+            });
+});
+
+
+// DASHBOARD
+
+async function loadDashboard() {
+
+            try {
+                const response = await fetch("/dashboard");
+
+                if (!response.ok) {
+                    throw new Error("Dashboard request failed");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("totalAssessments").textContent =
+                    data.total || 0;
+
+                document.getElementById("averageScore").textContent =
+                    (data.averageScore || 0) + "%";
+
+                document.getElementById("safeAssessments").textContent =
+                    data.safe || 0;
+
+            } catch (error) {
+                console.log("Dashboard data is not available.");
+            }
+}
+
+
+// PRIVACY ASSESSMENT
+
+const assessmentForm = document.getElementById("assessmentForm");
+
+assessmentForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const answers = {
+                twoFactor: assessmentForm.elements["twoFactor"].checked,
+                strongPasswords: assessmentForm.elements["strongPasswords"].checked,
+                safeWifi: assessmentForm.elements["safeWifi"].checked,
+                privacySettings: assessmentForm.elements["privacySettings"].checked,
+                updates: assessmentForm.elements["updates"].checked
+            };
+
+            const score =
+                Object.values(answers).filter(Boolean).length * 20;
+
+            let riskLevel = "High Risk";
+
+            if (score >= 80) {
+                riskLevel = "Low Risk";
+            } else if (score >= 50) {
+                riskLevel = "Moderate Risk";
+            }
+
+            const suggestions = [];
+
+            if (!answers.twoFactor) {
+                suggestions.push("Enable two-factor authentication.");
+            }
+
+            if (!answers.strongPasswords) {
+                suggestions.push("Use strong and unique passwords.");
+            }
+
+            if (!answers.safeWifi) {
+                suggestions.push("Avoid sensitive activities on unsecured public Wi-Fi.");
+            }
+
+            if (!answers.privacySettings) {
+                suggestions.push("Review your account privacy settings.");
+            }
+
+            if (!answers.updates) {
+                suggestions.push("Keep your devices and applications updated.");
+            }
+
+            document.getElementById("resultTitle").textContent =
+                "Your Privacy Analysis";
+
+            document.getElementById("resultScore").textContent =
+                "Privacy Score: " + score + "%";
+
+            document.getElementById("resultLevel").textContent =
+                "Risk Level: " + riskLevel;
+
+            const recommendationBox =
+                document.getElementById("recommendations");
+
+            recommendationBox.replaceChildren();
+
+            if (suggestions.length === 0) {
+
+                const message = document.createElement("p");
+
+                message.textContent =
+                    "Excellent! You follow all five recommended privacy practices.";
+
+                recommendationBox.appendChild(message);
+
+            } else {
+
+                const heading = document.createElement("p");
+
+                heading.textContent = "Recommended Improvements:";
+
+                recommendationBox.appendChild(heading);
+
+                suggestions.forEach(function(suggestion) {
+
+                    const item = document.createElement("p");
+
+                    item.textContent = "• " + suggestion;
+
+                    recommendationBox.appendChild(item);
+                });
+            }
+
+            document.getElementById("assessmentResult").classList.add("show");
+
+            const statusMessage =
+                document.getElementById("assessmentMessage");
+
+            statusMessage.textContent = "Saving your assessment...";
+
+            try {
+
+                const response = await fetch("/assess", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(answers)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Could not save assessment");
+                }
+
+                statusMessage.textContent =
+                    "Assessment saved successfully.";
+
+                loadDashboard();
+
+            } catch (error) {
+
+                statusMessage.textContent =
+                    "Result calculated, but saving failed. Check your server and database.";
+            }
+});
+
+
+// PASSWORD STRENGTH CHECKER
+
+document.getElementById("checkPassword").addEventListener("click", function() {
+
+            const password =
+                document.getElementById("passwordInput").value;
+
+            const resultBox =
+                document.getElementById("passwordResult");
+
+            const strengthText =
+                document.getElementById("passwordStrength");
+
+            const adviceText =
+                document.getElementById("passwordAdvice");
+
+            resultBox.classList.add("show");
+
+            if (password.length === 0) {
+
+                strengthText.textContent = "Enter a sample password";
+
+                adviceText.textContent =
+                    "Please enter a sample password.";
+
+                return;
+            }
+
+            let score = 0;
+
+            if (password.length >= 8) score++;
+            if (password.length >= 12) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[a-z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+
+            if (score <= 2) {
+
+                strengthText.textContent = "Weak Password";
+
+                adviceText.textContent =
+                    "Try a longer password with uppercase letters, lowercase letters, numbers and symbols.";
+
+            } else if (score <= 4) {
+
+                strengthText.textContent = "Moderate Password";
+
+                adviceText.textContent =
+                    "Improve your sample password by increasing its length and variety.";
+
+            } else {
+
+                strengthText.textContent = "Strong Password";
+
+                adviceText.textContent =
+                    "Good! Your sample password meets several basic strength checks.";
+            }
+});
+
+
+// ASSESSMENT HISTORY
+
+async function loadHistory() {
+
+            const historyList = document.getElementById("historyList");
+
+            historyList.textContent = "Loading history...";
+
+            try {
+
+                const response = await fetch("/history");
+
+                if (!response.ok) {
+                    throw new Error("History request failed");
+                }
+
+                const records = await response.json();
+
+                historyList.replaceChildren();
+
+                if (!Array.isArray(records) || records.length === 0) {
+
+                    historyList.textContent =
+                        "No assessments have been completed yet.";
+
+                    return;
+                }
+
+                records.forEach(function(record) {
+
+                    const item = document.createElement("div");
+                    item.className = "history-item";
+
+                    const score = document.createElement("strong");
+
+                    score.textContent =
+                        "Privacy Score: " + record.score + "%";
+
+                    const level = document.createElement("p");
+
+                    level.textContent =
+                        "Risk Level: " + record.risk_level;
+
+                    const date = document.createElement("p");
+
+                    date.textContent =
+                        "Date: " + new Date(record.created_at).toLocaleString();
+
+                    item.appendChild(score);
+                    item.appendChild(level);
+                    item.appendChild(date);
+
+                    historyList.appendChild(item);
+                });
+
+            } catch (error) {
+
+                historyList.textContent =
+                    "Unable to load history. Check your server and database.";
+            }
+}
+
+document.getElementById("refreshHistory").addEventListener("click", function() {
+            loadHistory();
+});
+
+
+// INITIAL LOAD
+
+loadDashboard();
+
+    </script>
+
+</body>
+</html>
+
+--routes--
+index.js:
+var express = require('express');
+var router = express.Router();
+
+/* GET home page. */
+router.get('/', function(req, res, next) {
+  res.render('index', { title: 'Express' });
+});
+
+module.exports = router;
+
+
+
+users.js:
+var express = require('express');
+var router = express.Router();
+
+/* GET users listing. */
+router.get('/', function(req, res, next) {
+  res.send('respond with a resource');
+});
+
+module.exports = router;
+
+
+app.js:
+require("dotenv").config();
+
+const path = require("path");
+const express = require("express");
+const mysql = require("mysql2");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
+
+// Database connection pool (reconnects automatically)
+const db = mysql.createPool({
+    host: process.env.DB_HOST || "localhost",
+    user: process.env.DB_USER || "root",
+    password: process.env.DB_PASSWORD || "",
+    database: process.env.DB_NAME || "privyshield",
+    waitForConnections: true,
+    connectionLimit: 10
+});
+
+db.getConnection((error, connection) => {
+    if (error) {
+        console.log("MySQL connection error:", error.message);
+    } else {
+        console.log("MySQL connected successfully!");
+        connection.release();
+    }
+});
+
+// Five privacy categories, two questions each
+const categories = {
+    password: ["uniquePasswords", "longPasswords"],
+    account: ["twoFactor", "recoveryDetails"],
+    network: ["avoidPublicWifi", "checkSecureSites"],
+    privacy: ["reviewPermissions", "reviewSharing"],
+    software: ["automaticUpdates", "deviceLock"]
+};
+
+// Privacy assessment
+app.post("/assess", (req, res) => {
+
+    const answers = req.body;
+
+    const allQuestions = Object.values(categories).flat();
+
+    if (!answers || typeof answers !== "object" || !allQuestions.every(
+        key => typeof answers[key] === "boolean"
+    )) {
+        return res.status(400).json({
+            message: "Please answer all 10 questions."
+        });
+    }
+
+    const scores = {};
+
+    for (const [category, questions] of Object.entries(categories)) {
+        scores[category] = questions.reduce(
+            (total, question) => total + (answers[question] ? 10 : 0),
+            0
+        );
+    }
+
+    const score = Object.values(scores).reduce(
+        (total, value) => total + value,
+        0
+    );
+
+    let riskLevel = "High Risk";
+
+    if (score >= 80) {
+        riskLevel = "Low Risk";
+    } else if (score >= 50) {
+        riskLevel = "Moderate Risk";
+    }
+
+    db.query(
+        `INSERT INTO assessments
+        (score, risk_level, password_score, account_score,
+        network_score, privacy_score, software_score)
+        VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        [
+            score,
+            riskLevel,
+            scores.password,
+            scores.account,
+            scores.network,
+            scores.privacy,
+            scores.software
+        ],
+        (error) => {
+
+            if (error) {
+                console.log("Assessment saving error:", error.message);
+
+                return res.status(500).json({
+                    message: "Database error: " + error.message
+                });
+            }
+
+            res.json({
+                score: score,
+                riskLevel: riskLevel,
+                scores: scores,
+                message: "Assessment saved successfully."
+            });
+        }
+    );
+});
+
+// Dashboard
+app.get("/dashboard", (req, res) => {
+
+    const sql = `
+        SELECT
+            COUNT(*) AS total,
+            COALESCE(ROUND(AVG(score)), 0) AS averageScore,
+            COALESCE(SUM(risk_level = 'Low Risk'), 0) AS low,
+            COALESCE(SUM(risk_level = 'Moderate Risk'), 0) AS moderate,
+            COALESCE(SUM(risk_level = 'High Risk'), 0) AS high
+        FROM assessments
+    `;
+
+    db.query(sql, (error, result) => {
+
+        if (error) {
+            console.log("Dashboard error:", error.message);
+            return res.status(500).json({
+                message: "Database error"
+            });
+        }
+
+        const row = result[0];
+
+        res.json({
+            total: Number(row.total),
+            averageScore: Number(row.averageScore),
+            low: Number(row.low),
+            moderate: Number(row.moderate),
+            high: Number(row.high)
+        });
+    });
+});
+
+// Assessment history
+app.get("/history", (req, res) => {
+
+    db.query(
+        "SELECT * FROM assessments ORDER BY id DESC LIMIT 20",
+        (error, result) => {
+
+            if (error) {
+                console.log("History error:", error.message);
+                return res.status(500).json({
+                    message: "Database error"
+                });
+            }
+
+            res.json(result);
+        }
+    );
+});
+
+// Malformed JSON or other request errors
+app.use((error, req, res, next) => {
+    console.log("Request error:", error.message);
+    res.status(error.status || 500).json({
+        message: "Invalid request."
+    });
+});
+
+// Start application
+app.listen(PORT, () => {
+    console.log("PrivyShield AI running at http://localhost:" + PORT);
+});
+
+
+
+
+
+
+
+
+USE privyshield;
+SHOW TABLES;
+DESCRIBE assessments;
+SELECT * FROM assessments;
